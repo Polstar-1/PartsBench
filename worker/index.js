@@ -96,11 +96,6 @@ export default {
     const path = url.pathname;
 
     try {
-      // TEMPORARY: lists the NAMES (never the values) of the settings this Worker can see. Remove once keys work.
-      if (path === "/api/envcheck") {
-        const names = Object.keys(env || {}).filter((k) => k !== "ASSETS").sort();
-        return new Response(JSON.stringify({ seenByWorker: names, seenInProcessEnv: names.filter((k) => typeof process.env[k] === "string") }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
-      }
       if (path === "/parts" || path.startsWith("/parts/")) {
         if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
         if (path.split("/").filter(Boolean).length > 3) return env.ASSETS.fetch(request);
