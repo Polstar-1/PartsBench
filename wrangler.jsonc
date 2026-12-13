@@ -1,0 +1,17 @@
+{
+  // Parts Bench on Cloudflare: the built app (dist/) as free static files, plus worker/index.js for the server pieces.
+  "name": "partsbench",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat", "nodejs_compat_populate_process_env"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // Only these paths run code (and count toward the daily request allowance). Everything else is a free static file.
+    "run_worker_first": ["/api/*", "/parts", "/parts/*"]
+  },
+  // Daily reminder emails, 13:00 UTC (same time as before).
+  "triggers": { "crons": ["0 13 * * *"] },
+  "observability": { "enabled": true }
+}
