@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/ensure-history.mjs",
     "build": "vite build && node scripts/gen-sitemap.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
