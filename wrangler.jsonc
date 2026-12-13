@@ -13,5 +13,7 @@
   },
   // Daily reminder emails, 13:00 UTC (same time as before).
   "triggers": { "crons": ["0 13 * * *"] },
+  // Keep the settings and secrets you add in the Cloudflare dashboard when a new version is deployed from GitHub.
+  "keep_vars": true,
   "observability": { "enabled": true }
 }
